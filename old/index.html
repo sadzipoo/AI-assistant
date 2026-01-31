@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>AI Transcriber</title>
+</head>
+<body>
+  <h2>AI Transcriber</h2>
+
+  <button onclick="startRecording()">Start</button>
+  <button onclick="stopRecording()">Stop</button>
+  <h3>Result:</h3>
+  <div class="container">
+    <pre id="output">Waiting for transcription...</pre>
+  </div>
+
+  <script>
+    let recorder;
+    let chunks = [];
+
+    async function startRecording() {
+      const stream = await navigator.mediaDevices.getDisplayMedia({
+        video: true,
+        audio: true
+      });
+
+      recorder = new MediaRecorder(stream);
+      recorder.start();
+      chunks = [];
+
+      recorder.ondataavailable = e => chunks.push(e.data);
+    }
+
+    async function stopRecording() {
+      recorder.stop();
+
+      recorder.onstop = async () => {
+        const blob = new Blob(chunks, { type: "audio/webm" });
+        const fd = new FormData();
+        fd.append("audio", blob);
+
+        console.log("Sending audio to server...");
+        const res = await fetch("/transcribe", {
+          method: "POST",
+          body: fd
+        });
+
+        const text = await res.text();
+        document.getElementById("output").innerHTML = text;
+
+      };
+    }
+  </script>
+</body>
+</html>
