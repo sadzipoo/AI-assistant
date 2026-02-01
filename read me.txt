@@ -1,6 +1,0 @@
---- open ai whisper - for transcribing
---- pyaudio - for recording the meeting and recording it for the ai to transcribe or something like that
---- keyboard - for user input to stop and start the recording
---- threading - to send the transcribe to SML
---- olama - for SML and giving prompts
---- #others dependencies - to do other/support functions
