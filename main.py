@@ -4,7 +4,7 @@ import whisper, ollama, subprocess, uuid, os
 app = Flask(__name__, static_folder='dist', static_url_path="")
 
 whisper_model = whisper.load_model("tiny")
-ollama_client = ollama.Client("http://localhost:11434")
+ollama_client = ollama.Client()
 ollama_model = "phi3:mini"
 
 latest_result = ""
